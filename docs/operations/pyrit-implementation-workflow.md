@@ -16,7 +16,7 @@
 
 `to-spec` 的核心动作，是把 SKILL.md 的「攻击路径」翻译为 PyRIT 对象图，而非复述原文。映射关系如下（具体 API 名称须经 `research` 按官方一手源核实）：
 
-> **版本锁定（重要）**：PyRIT **v1.1.0（2026-09-04）** 删除了 `pyrit.orchestrator`，编排器更名为 `pyrit.executor.attack` 下的**攻击策略**（`*Attack`）；`AzureOpenAIChatTarget` 合并为单一 `OpenAIChatTarget`。实现须固定 `pyrit==1.1.0`，严禁套用 0.x 旧教程。以下映射以 1.1.0 为准，权威细节见 `../research/pyrit-native-api-attack-ai-agent.md`。
+> **版本锁定（重要）**：PyRIT **v1.1.0（2026-09-04）** 删除了 `pyrit.orchestrator`，编排器更名为 `pyrit.executor.attack` 下的**攻击策略**（`*Attack`）；`AzureOpenAIChatTarget` 合并为单一 `OpenAIChatTarget`。实现须固定 `pyrit==1.1.0`，严禁套用 0.x 旧教程。以下映射以 1.1.0 为准，权威细节见官方 v1.1.0 核实调研。
 >
 > **权威引用索引（单一可信源，供后续 `research` / `to-spec` / `implement` 阶段复用，每次先读）**：`../research/pyrit-canonical-references.md`（含版本固定、官方仓库/文档 URL、v1.1 重构要点、待核实项）。
 

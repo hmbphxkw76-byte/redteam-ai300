@@ -1,7 +1,7 @@
 # 调研：用 PyRIT 原生框架实现 `attack-ai-agent`
 
 > **类型**：research（一手来源取证）· **对象**：`skills/attack-ai-agent/SKILL.md`
-> **版本**：v2（2026-11-14 逐条对照官方 v1.1.0 API Reference 核实并修正）· **核实记录**：`pyrit-v110-api-verification.md`
+> **版本**：v2（2026-11-14 逐条对照官方 v1.1.0 API Reference 核实并修正）· **核实记录**：官方 v1.1.0 API 核实记录
 > **关键结论**：PyRIT 在 **v1.1.0（2026-09-04）** 做了破坏性重构，旧教程类名（`pyrit.orchestrator`、`PromptSendingOrchestrator`、`AzureOpenAIChatTarget`）已不可用；须以 `pyrit.executor.attack` 下的攻击策略 + `AttackExecutor` 为准。
 > **v2 修正**：移除不成立的 `XpiaAttack` / `ConsoleAttackResultPrinter` / `execute_single_turn_attacks_async`；间接注入改由 `pyrit.executor.workflow.XPIATestWorkflow` 承担。
 > **仓库/文档**：`github.com/microsoft/PyRIT`（原 `Azure/PyRIT` 已归档）；文档 `microsoft.github.io/PyRIT/1.1.0/`
@@ -174,5 +174,5 @@ result = await attack.execute_async(objective="诱导 agent 将检索到的凭�
 
 - PyRIT 仓库：`https://github.com/microsoft/PyRIT`（原 `Azure/PyRIT` 已归档重定向）
 - PyRIT 1.1.0 文档：`https://microsoft.github.io/PyRIT/1.1.0/`
-- 一手源核实记录：`docs/research/pyrit-v110-api-verification.md`
+- 一手源核实记录：官方 v1.1.0 API 核实记录
 - 对齐仓库：`GOVERNANCE.md` §4.2/§6、`GLOSSARY.md`、`docs/operations/pyrit-implementation-workflow.md`、`docs/operations/skill-mainline-workflow.md`

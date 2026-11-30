@@ -4,7 +4,7 @@
 > **用途**：把一份 `SKILL.md`（或任何「能力声明文档」）落地为代码 / 可纳入 CI 的交付物。
 > **与其他文档关系**：本仓库项目专属权威版见 `docs/operations/skill-mainline-workflow.md`；本文档是其**跨 IDE 可迁移的通用提炼**——剥离了平台绑定细节，保留统一流程、门禁与**提示词模板**，可直接迁入 Cursor / Cline / CodeBuddy / WorkBuddy / Aider 等任意支持 agent 的 IDE。
 > **核心资产**：第 4 节的「调用方法 + 提示词模板」与第 8 节的模板总索引——这些是与平台无关的通用资产。
-> **迁移必带（ADR-0005）**：把本流程迁入目标 IDE 时，必须同步 `AGENTS.md`「Token 预算纪律」**C1–C8** 到该 IDE 的 rules 文件，并接入 `scripts/check_token_budget.py --check`；仅复制 11 阶段流程视为迁移未完成。规范契约由 CI 静态层校验。
+> **迁移必带**：把本流程迁入目标 IDE 时，必须同步 **C1–C8** 到该 IDE 的 rules 文件，并接入 `scripts/check_token_budget.py --check`；仅复制 11 阶段流程视为迁移未完成。规范契约由 CI 静态层校验。
 
 ---
 
@@ -373,7 +373,7 @@ v1 User Story  →  v2 布尔验收条件  →  验证命令 / 人工判据  →
 
 ## 8. 提示词模板总索引（快速复制）
 
-> 各阶段提示词的**独立可执行版本**（统一「目标/输入/输出/触发条件/上下游衔接/G0 门禁」结构，单文件可复制部署）见 `docs/standards/prompts/`；部署到各 IDE（VS Code Copilot、Cursor、Claude Code、Cline 等）时以该目录为复制源，放置与激活方式见其 README §6。本节索引保留作快速导航。
+> 各阶段提示词模板见 §4；本节索引保留作快速导航。
 
 | 阶段 | 模板标题 | 用途 |
 |---|---|---|

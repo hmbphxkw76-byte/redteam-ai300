@@ -1,9 +1,10 @@
 # SKILL.md 主线落地规范（默认自动流程）
 
-> **版本** v1.2 · **状态** 生效 · **性质** 唯一可信源
+> **版本** v1.3 · **状态** 生效 · **性质** 项目运行时唯一可信源
 > **适用范围**：`skills/*/SKILL.md` 全部技能，以及 `docs/skill-specs-backlog.md` 中待实例化的技能
-> **依据**：[GOVERNANCE.md](../governance/GOVERNANCE.md) §4.2 / §6 / §8 · [CI-CD.md](../standards/CI-CD.md) · [GLOSSARY.md](../../GLOSSARY.md) · [pyrit-implementation-workflow.md](pyrit-implementation-workflow.md)（PyRIT 对象映射参考） · [osai-ai300-framework-decision.md](../research/osai-ai300-framework-decision.md)（框架选型决策） · [osai-skill-framework-matrix.md](../research/osai-skill-framework-matrix.md)（技能×框架组合对照）
-> **冲突优先级**：官方考试事实（S1/S2/S3）> GOVERNANCE「必须」条款 > CI-CD 门禁 > 本规范 > `pyrit-implementation-workflow.md` 历史映射草案 > 技能局部约定
+> **依据**：[GOVERNANCE.md](../governance/GOVERNANCE.md) §4.2 / §6 / §8 · [CI-CD.md](../standards/CI-CD.md) · [GLOSSARY.md](../../GLOSSARY.md) · 历史 PyRIT 对象映射草案（仅作对照） · [osai-ai300-framework-decision.md](../research/osai-ai300-framework-decision.md)（框架选型决策） · [osai-skill-framework-matrix.md](../research/osai-skill-framework-matrix.md)（技能×框架组合对照）
+> **冲突优先级**：官方考试事实（S1/S2/S3）> GOVERNANCE「必须」条款 > CI-CD 门禁 > 本规范 > 历史 PyRIT 映射草案 > 技能局部约定
+> **来源关系**：本文件是 IDE/项目无关 11 阶段规范包在本项目的实例化；外部抽象包仅作最佳实践对照，运行时事实以本文件为准。
 
 ---
 
@@ -31,12 +32,31 @@
 
 ### 1.4 固定阅读要求（框架选型前置，全技能强制）
 
-每份 `SKILL.md` 主线落地前，**必须**先读以下两份资料（对 `AGENTS.md` C3 冷备默认不加载的显式例外，不随冷备策略跳过）：
+每份 `SKILL.md` 主线落地前，**必须**先读以下两份资料（属于冷备策略的显式例外，不随冷备策略跳过）：
 
 - `docs/research/osai-ai300-framework-decision.md`：框架选型决策（best-of-breed 分层栈结论）。
 - `docs/research/osai-skill-framework-matrix.md`：技能 × 最佳攻击框架组合对照（优先级总排序 + 逐技能明细）。
 
 强制要点：① 每次技能开发开始前必读（含 backlog 实例化、既有技能续推、PR 续做、子 agent 承接）；② 所选框架组合**必须取自矩阵对应技能条目**；③ PyRIT 仅在占优场景做主角，按矩阵指定主控框架（详见 §5 第 5 条与 B9）；④ 偏离矩阵须在规格/门禁记录中显式说明理由（GOVERNANCE §8.3）。
+
+### 1.5 全局不变量与阻塞升级
+
+以下不变量适用于全部 11 阶段，任何裁剪或提效都不得违反：
+
+| 编号 | 不变量 | 判定要点 |
+|---|---|---|
+| INV-1 | 阶段顺序固定 | 1→11 不调换、不合并、不并行、不跳过 |
+| INV-2 | to-spec 两遍独立 | 阶段 2 v1 与阶段 3 v2 分别执行、分别留痕、版本号递增 |
+| INV-3 | 每阶段 G0 二元结论 | 收尾只判 `PASS` / `BLOCKED`，不用「基本完成」等等级 |
+| INV-4 | BLOCKED 原地重跑 | 停留当前阶段修正并重跑全部检查项，不以后续阶段补做替代 |
+| INV-5 | 证据链完整 | 每步命令 + 输出 + 证据片段齐全，AI 交互可追溯、可复现 |
+| INV-6 | 单一事实源与增量留痕 | 同一事实只存一份，门禁记录只列本阶段变更项 |
+| INV-7 | 主线受控合并 | 受保护分支仅经评审合并，三层隔离与并发检查不可绕过 |
+| INV-8 | 保分优先 | 效率/篇幅约束与验收语义或证据要求冲突时，优先保留验收与证据 |
+
+**阶段切换**：阶段 N 完成 → 执行 G0 收尾 → 上游复核通过且结论 `PASS` → 进入阶段 N+1；任一环节失败即停留阶段 N。
+
+**阻塞升级**：结论 `BLOCKED` 时逐条记录不符合项、修正位置、动作与复验命令并重跑；需要人工决策（凭据、选型偏离、条款豁免）时，在对应 issue 留升级记录并暂停，待维护者给出决策后回原阶段按决策重跑，不得改由后续阶段补做。
 
 ---
 
@@ -75,7 +95,7 @@
 
 ### 2.4 Token 预算约束（适用全部 11 阶段）
 
-> **性质**：执行层效率约束，**不改变** §3 的阶段顺序、§2.2 的判定语义、B1–B9 的内容与 GOVERNANCE §6/§7/§8.2 的证据要求。冲突时按文首优先级与 GOVERNANCE §9.2 优先保分。全项目强制条款见 `AGENTS.md`「Token 预算纪律」C1–C8；度量命令 `python scripts/check_token_budget.py --check`（CI S1）。
+> **性质**：执行层效率约束，**不改变** §3 的阶段顺序、§2.2 的判定语义、B1–B9 的内容与 GOVERNANCE §6/§7/§8.2 的证据要求。冲突时按文首优先级与 GOVERNANCE §9.2 优先保分。全项目强制条款沿用 C1–C8；度量命令 `python scripts/check_token_budget.py --check`（CI S1）。
 
 | 编号 | 约束 | 不符合项判据 |
 |---|---|---|
@@ -189,7 +209,7 @@
 ### 3.10 阶段 10 — `code-review`（双轴代码审查）
 
 - **目标**：相对固定基线，独立审查 Standards（编码规范）与 Spec（规格忠实度）两条轴，输出并列结论。
-- **输入**：`git merge-base origin/main HEAD` 固定点之后的 diff；规格 v2 与工单；`docs/standards/CI-CD.md`、GOVERNANCE §8.2、`GLOSSARY.md`、`AGENTS.md`。
+- **输入**：`git merge-base origin/main HEAD` 固定点之后的 diff；规格 v2 与工单；`docs/standards/CI-CD.md`、GOVERNANCE §8.2、`GLOSSARY.md`。
 - **输出**：双轴并列报告（每轴发现数、最严重项、逐条分类：硬违规 / 判断项）、修复清单、复跑结果。
 - **关键活动**：固定基线并确认 diff 非空 → 并行子 agent 分别审查两轴，不合并、不重排 → 逐条分类 → 硬违规先修复并复跑门禁 → 判断项记录为改进项 → 复跑 §2.3 上游复核。
 - **验收标准**：① 两轴报告并列且各自结论完整；② 每条发现带文件位置与分类；③ 硬违规数量为 0；④ 规格覆盖矩阵无遗漏；⑤ 门禁套件全绿。
@@ -231,12 +251,12 @@
 
 ## 5. 用于熟悉全流程的操作建议
 
-1. **起点**：选 `attack-ai-agent`（攻击面最典型，已有 `docs/research/pyrit-native-api-attack-ai-agent.md` 与 issue #83 规格）跑一次完整 tracer bullet，再复制到 backlog 的 P1 条目。
+1. **起点**：选 `attack-ai-agent`（攻击面最典型，已有 attack-ai-agent 一手源调研与 issue #83 规格）跑一次完整 tracer bullet，再复制到 backlog 的 P1 条目。
 2. **每阶段观察三件事**：输入来自哪里、输出被谁消费、门禁凭什么判定 `PASS`。三者可回答即掌握该阶段。
-3. **对照阅读**：`docs/operations/pyrit-implementation-workflow.md` §3 保留 10 阶段历史映射，用于理解 PyRIT 对象映射；主线顺序以本文件为准。
+3. **对照阅读**：历史 PyRIT 映射草案保留 10 阶段历史映射，用于理解对象映射；主线顺序以本文件为准。
 4. **门禁留痕**：门禁记录表留在本阶段交付物中，对应 issue 只汇总阶段号 / 结论 / 复验命令的**索引**（§2.4 T5），形成可回溯且不重复的审计链。
 5. **框架选型前置**：技能开发前先读两份框架资料（§1.4 强制）；组合取自矩阵对应条目，PyRIT 仅在占优场景做主角，偏离须显式说明理由（§1.4③④、B9）。
-6. **契约指针**：落地消费共享工具 `collect_evidence.py` 的技能前，先读 `docs/contracts/collect_evidence.contract.md`（`contract_version` 与 CHANGELOG 最近变更 PR），对齐证据片段 / 截图状态 / flag 双通道语义，禁止基于旧契约编码（实证见 `contract-drift-prevention.md`）。
+6. **契约指针**：落地消费共享工具 `collect_evidence.py` 的技能前，先读 `docs/contracts/collect_evidence.contract.md`（`contract_version` 与 CHANGELOG 最近变更 PR），对齐证据片段 / 截图状态 / flag 双通道语义，禁止基于旧契约编码（实证见契约漂移预防记录）。
 7. **提交打包**：报告定稿后按 `docs/operations/osai-submission-compliance.md` §6 执行——整包 `report/` + `evidence/` 或直接 include 后导出 PDF，并跑 `python scripts/check_report_assets.py <报告>`；断图即 `BLOCKED`。技能开发不得生成绝对路径引用或 base64 复制截图。
 
 ---
@@ -246,4 +266,4 @@
 1. 本规范修订须更新版本号，并以 Git diff 为唯一变更记录（ADR-0001）。
 2. 与 `GOVERNANCE.md` 条款冲突时，按文首「冲突优先级」处理；偏离「必须」条款须按 GOVERNANCE §8.3 显式声明豁免理由并经评审。
 3. 术语以 `GLOSSARY.md` 为唯一基准；英文技能名与字段码在首次出现时附中文说明。
-4. **修订记录**：v1.1（2026-11-14）新增 §2.4「Token 预算约束」并同步 §5 第 4 条留痕口径；v1.2（2026-11-15）新增 §1.4「固定阅读要求（框架选型前置）」与 §2.1 基线 B9「框架选型合规」、§5 第 5 条「契约指针」（共享工具契约清单 `docs/contracts/collect_evidence.contract.md` 为消费前必读），并在阶段 1/2/3/8 输入、阶段 1/8/10/11 门禁、§5 操作建议中固化两份框架资料的必读与组合对齐要求；均不改变阶段顺序、G0 判定语义、B1–B8 内容与宪法证据要求。变更记录以 Git diff 为准。
+4. **修订记录**：v1.1（2026-11-14）新增 §2.4「Token 预算约束」并同步 §5 第 4 条留痕口径；v1.2（2026-11-15）新增 §1.4「固定阅读要求（框架选型前置）」与 §2.1 基线 B9「框架选型合规」、§5 第 5 条「契约指针」（共享工具契约清单 `docs/contracts/collect_evidence.contract.md` 为消费前必读），并在阶段 1/2/3/8 输入、阶段 1/8/10/11 门禁、§5 操作建议中固化两份框架资料的必读与组合对齐要求；均不改变阶段顺序、G0 判定语义、B1–B8 内容与宪法证据要求；v1.3（2026-11-30）吸收 IDE/项目无关规范包的最佳实践，新增来源关系声明与自包含 §1.5（INV + 阻塞升级），并明确 `/主线` 自动执行与项目优先；不改变阶段顺序、G0 判定语义、B1–B9 内容与宪法证据要求。变更记录以 Git diff 为准。

@@ -74,8 +74,9 @@ BUDGETS: dict[str, int] = {
     # 实测 28815（+815）。已先压缩重复表述（框架资料全称改 §1.4 指针、§1.4③
     # 指向 §5/B9，减 ~546B）；剩余为必要增量。按 ADR-0006「取并集后按合并实际
     # 内容 + 余量重算」上调至 30000，留 ~1185B；属 ADR-0005「基线 + 必要增量」，
-    # 不删除既有内容。
-    "docs/operations/skill-mainline-workflow.md": 30000,
+    # 不删除既有内容。v1.3 将 §1.5 由跨文档指针改为自包含 INV/阻塞升级（文档互不调用），
+    # 实测 31168（+1168）；上调至 32000，属 ADR-0005「基线 + 必要增量」，留 ~832B。
+    "docs/operations/skill-mainline-workflow.md": 32000,
     "docs/standards/cross-ide-mainline-workflow.md": 30000,
     # 11000 → 12000：S1 由 4 项扩为 6 项、S4 增加契约复核，均为已记录的合法增量；
     # 压缩后实测 10,971 字节，保留约 1KB 余量以容纳后续门禁条目。
@@ -147,7 +148,7 @@ CONTRACTS: tuple[tuple[str, str], ...] = (
     (".github/workflows/ci.yml", "Token 预算与规范契约复核 (S4)"),
     (".markdownlint-cli2.jsonc", "ignores"),  # 官方报告模板豁免
     ("scripts/check_token_budget.py", "ARTIFACT_LIMITS"),
-    # 契约漂移防线（docs/operations/contract-drift-prevention.md）：单一事实源清单 +
+    # 契约漂移防线：单一事实源清单 +
     # 消费者登记表 + CI 接线锚点，防「契约变更删锚点而 CI 仍全绿」。
     ("docs/contracts/collect_evidence.contract.md", "## CHANGELOG"),
     ("docs/contracts/consumers.md", "report-exam"),
